@@ -535,9 +535,12 @@ body {
           style="border:0;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.12)"
           title="Punta Gorda, Charlotte Harbor tide chart"></iframe>
         <p style="font:14px sans-serif;margin:4px 0 0;color:white;">
-          <a id="tidelink" href="https://freetides.com/florida/charlotte-harbor/punta-gorda-charlotte-harbor" style="color:white;" target="_blank" rel="noopener">MORE DETAILS</a>
-         <br><br>
-        </p> 
+          <a id="tidelink" href="https://freetides.com/florida/charlotte-harbor/punta-gorda-charlotte-harbor" target="_blank" rel="noopener" style="display: inline-block; background-color: #C6D0DE; color: #000000; text-decoration: none; padding: 3px 10px; font-weight: bold; font-size: 13px; margin-bottom: 12px;">
+  <span class="swap-wrapper">
+    <span class="swap-original">MORE DETAILS</span>
+    <span class="swap-new">*N E W*</span>
+  </span>
+</a></p> 
         <form id="change1" name="change1">
           <select class="soflow" name="options"
             onchange="var val=this.options[this.selectedIndex].value; document.getElementById('youriframe').src='https://freetides.com/widget/'+val; var link=document.getElementById('tidelink'); link.href='https://freetides.com/'+val; link.textContent='More Details';"
