@@ -33,9 +33,11 @@
   <div class="controls">
     <label for="location-select"><strong>Select Location:</strong></label>
     <select id="location-select">
-      <option value="26.6,-82.18" selected>Myaka Anchorage</option>
-      <option value="27.04,-82.23">North Port, FL (27.04, -82.23)</option>
-      <option value="26.68943908781055,-82.24122365654154">Pelican Bay</option>
+      <!-- Replace the placeholder Spot IDs below with the actual IDs from Windy.app -->
+      <option value="697881" selected>Myakka Anchorage</option>
+      <option value="2668971" selected>Punta Gorda</option>	  
+      <option value="202334">Charlotte Harbor</option>
+      <option value="8231507">Pelican Bay</option>
     </select>
   </div>
 
@@ -46,22 +48,19 @@
     const locationSelect = document.getElementById('location-select');
     const widgetContainer = document.getElementById('widget-container');
 
-    function loadWindyWidget(coords) {
-      const [lat, lng] = coords.split(',');
-
+    function loadWindyWidget(spotId) {
       // 1. Clear the previous widget and script
       widgetContainer.innerHTML = '';
 
-      // 2. Create the new widget div using data-lat and data-lng
+      // 2. Create the new widget div using data-spotid
       const widgetDiv = document.createElement('div');
       widgetDiv.setAttribute('data-windywidget', 'forecast');
       widgetDiv.setAttribute('data-thememode', 'white');
-	  widgetDiv.setAttribute('data-windunit', 'knots');
+      widgetDiv.setAttribute('data-windunit', 'knots');
       widgetDiv.setAttribute('data-tempunit', 'F');
-      widgetDiv.setAttribute('data-lat', lat.trim());
-      widgetDiv.setAttribute('data-lng', lng.trim());
+      widgetDiv.setAttribute('data-spotid', spotId.trim());
       // Using the appid from the Windy.app widget generator
-      widgetDiv.setAttribute('data-appid', 'widgets_d0833c6464');
+      widgetDiv.setAttribute('data-appid', 'widgets_8a0baf2b1c');
 
       // 3. Create and append the script tag so it executes and renders the new div
       const script = document.createElement('script');
