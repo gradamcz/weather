@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dynamic Windy Widget</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+    .controls {
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    select {
+      padding: 0.5rem 0.75rem;
+      font-size: 1rem;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      background-color: #fff;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Dropdown Menu at the top -->
+  <div class="controls">
+    <label for="location-select"><strong>Select Location:</strong></label>
+    <select id="location-select">
+      <option value="26.6,-82.18" selected>Myaka Anchorage</option>
+      <option value="27.04,-82.23">North Port, FL (27.04, -82.23)</option>
+      <option value="26.68943908781055,-82.24122365654154">Pelican Bay</option>
+    </select>
+  </div>
+
+  <!-- Container where the widget will render -->
+  <div id="widget-container"></div>
+
+  <script>
+    const locationSelect = document.getElementById('location-select');
+    const widgetContainer = document.getElementById('widget-container');
+
+    function loadWindyWidget(coords) {
+      const [lat, lng] = coords.split(',');
+
+      // 1. Clear the previous widget and script
+      widgetContainer.innerHTML = '';
+
+      // 2. Create the new widget div using data-lat and data-lng
+      const widgetDiv = document.createElement('div');
+      widgetDiv.setAttribute('data-windywidget', 'forecast');
+      widgetDiv.setAttribute('data-thememode', 'white');
+	  widgetDiv.setAttribute('data-windunit', 'knots');
+      widgetDiv.setAttribute('data-tempunit', 'F');
+      widgetDiv.setAttribute('data-lat', lat.trim());
+      widgetDiv.setAttribute('data-lng', lng.trim());
+      // Using the appid from the Windy.app widget generator
+      widgetDiv.setAttribute('data-appid', 'widgets_d0833c6464');
+
+      // 3. Create and append the script tag so it executes and renders the new div
+      const script = document.createElement('script');
+      script.async = true;
+      script.setAttribute('data-cfasync', 'false');
+      script.type = 'text/javascript';
+      script.src = 'https://windy.app/widgets-code/forecast/windy_forecast_async.js';
+
+      widgetContainer.appendChild(widgetDiv);
+      widgetContainer.appendChild(script);
+    }
+
+    // Load the default selected location on initial page load
+    loadWindyWidget(locationSelect.value);
+
+    // Reload the widget whenever the user picks a new option
+    locationSelect.addEventListener('change', (event) => {
+      loadWindyWidget(event.target.value);
+    });
+  </script>
+
+</body>
+</html>
