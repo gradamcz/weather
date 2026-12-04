@@ -10,14 +10,22 @@
       max-width: 900px;
       margin: 2rem auto;
       padding: 0 1rem;
+      background-color: #233d4f;
+      color: #ffffff;
     }
     .controls {
       margin-bottom: 1rem;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 0.75rem;
     }
-    select {
+    .note {
+      font-size: 0.9rem;
+      font-style: italic;
+    }
+    /* Scoped ONLY to your location dropdown so it doesn't break Windy's internal selects */
+    #location-select {
       padding: 0.5rem 0.75rem;
       font-size: 1rem;
       border-radius: 6px;
@@ -25,29 +33,57 @@
       background-color: #fff;
       cursor: pointer;
     }
+    .footer {
+      margin-top: 2rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #ffffff;
+    }
   </style>
 </head>
 <body>
 
-  <!-- Dropdown Menu at the top -->
+  <!-- Dropdown Menu and Note at the top -->
   <div class="controls">
     <label for="location-select"><strong>Select Location:</strong></label>
     <select id="location-select">
-      <!-- Replace the placeholder Spot IDs below with the actual IDs from Windy.app -->
-      <option value="2649977" selected>Lemon Bay</option>
-      <option value="697881" selected>Myakka Anchorage</option>
+      <option value="99524">Clearwater Beach</option>
+      <option value="698809">Mid Tampa Bay</option>
+      <option value="276724">Anna Maria Island</option>
+      <option value="538463">Sarasota Bay</option>
+      <option value="7101161">Venice Beach</option>
+      <option value="2649977">Lemon Bay</option>
+      <option value="697881">Myakka Anchorage</option>
       <option value="2668971" selected>Punta Gorda</option>	  
-      <option value="202334" selected>Charlotte Harbor</option>
-	  <option value="8235301" selected>Don Pedro</option>
-      <option value="8231507" selected>Pelican Bay</option>
-	  <option value="595342" selected>St James City</option>
-	  <option value="336661" selected>Ft Myers Beach</option>
-	  <option value="616820" selected>Naples</option>
+      <option value="202334">Charlotte Harbor</option>
+      <option value="8235301">Don Pedro</option>
+      <option value="8231507">Pelican Bay</option>
+      <option value="595342">St James City</option>
+      <option value="336661">Ft Myers Beach</option>
+      <option value="616820">Naples</option>
+      <option value="90040">Marco Island</option>
+      <option value="591054">Cape Ramano</option>
+      <option value="5777989">Little Shark river</option>
+      <option value="448298">Marathon</option>
+      <option value="44380">Key West</option>
+      <option value="375373">Dry Tortugas</option>
     </select>
+    <span class="note">Select HRRR for accurate 2 day, GFS27 for long term trend</span>
   </div>
 
   <!-- Container where the widget will render -->
   <div id="widget-container"></div>
+
+  <div class="footer">
+    <div id="copyright"></div>
+    <script>
+      const paragraph = `
+        <p>
+          Copyright &copy; ${new Date().getFullYear()} - Gratech Co<br>
+        </p>`;
+      document.getElementById('copyright').innerHTML = paragraph;
+    </script>
+  </div>
 
   <script>
     const locationSelect = document.getElementById('location-select');
@@ -60,11 +96,10 @@
       // 2. Create the new widget div using data-spotid
       const widgetDiv = document.createElement('div');
       widgetDiv.setAttribute('data-windywidget', 'forecast');
-      widgetDiv.setAttribute('data-thememode', 'white');
+      widgetDiv.setAttribute('data-thememode', 'dark');
       widgetDiv.setAttribute('data-windunit', 'knots');
       widgetDiv.setAttribute('data-tempunit', 'F');
       widgetDiv.setAttribute('data-spotid', spotId.trim());
-      // Using the appid from the Windy.app widget generator
       widgetDiv.setAttribute('data-appid', 'widgets_8a0baf2b1c');
 
       // 3. Create and append the script tag so it executes and renders the new div
