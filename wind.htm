@@ -52,7 +52,7 @@
       <option value="276724">Anna Maria Island</option>
       <option value="538463">Sarasota Bay</option>
       <option value="7101161">Venice Beach</option>
-      <option value="2649977">Lemon Bay</option>
+      <option value="5549687">Indian Mounds</option>
       <option value="697881">Myakka Anchorage</option>
       <option value="2668971" selected>Punta Gorda</option>	  
       <option value="202334">Charlotte Harbor</option>
@@ -88,8 +88,14 @@
   <script>
     const locationSelect = document.getElementById('location-select');
     const widgetContainer = document.getElementById('widget-container');
-
+// Preset hidden forecast rows before the Windy widget initializes
+    localStorage.setItem(
+      'windywidget_hidden_rows',
+      '["dew-point","humidity","cloud-base","uvi","feels-like","water-temp","clouds","fog","waves","tides","sun","breeze"]'
+    );
+	
     function loadWindyWidget(spotId) {
+
       // 1. Clear the previous widget and script
       widgetContainer.innerHTML = '';
 
