@@ -6,7 +6,6 @@ const urls2ToCache = [
   './css/maincommon.min.css',
   './css/weather.css',
   './js/weather.js',
-  './images/PGSC.png',
   './images/webcam.png',
   './images/noaa_logo.png',
   './images/small/Coast_Guard.png',
