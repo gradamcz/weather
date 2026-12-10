@@ -95,7 +95,7 @@ body {
 
 /* Version styling fix */
 :root {
-  --app-version: "v22";
+  --app-version: "v23";
 }
 
 .version::after {
@@ -337,15 +337,13 @@ body {
     </div>
   </div>
   <div class="flex-container">
-    <div class='item3'>
-      <!--         <iframe loading="lazy" sandbox="allow-scripts allow-same-origin allow-popups" height="320" id="Frame1" name="Frame1" src="https://widgets.sailflow.com/widgets/web/modelTable?spot_id=572317&units_wind=kts&units_temp=F&type=extended&width=618&height=300&color=ACACAC&name=CH Marker 2&activity=Sail&app=sailflow" width="618" style="border:none;"></iframe> -->
+<div class='item3'>
       <iframe loading="lazy" sandbox="allow-scripts allow-same-origin allow-popups" height="320" id="Frame1"
         name="Frame1"
         src="https://widgets.sailflow.com/widgets/web/modelTable?spot_id=20123&units_wind=kts&units_temp=F&type=extended&width=618&height=300&color=ACACAC&name=CHYC&activity=Sail&app=sailflow"
         width="618" style="border:none;"></iframe>
       <form id="change2" name="change2">
-        <select class="soflow" name="options"
-          onchange="document.getElementById('Frame1').src = this.options[this.selectedIndex].value"
+        <select id="frame1-select" class="soflow" name="options"
           title="Click for location dropdown menu">
           <option title="Thank you Sailflow! "
             value="https://widgets.sailflow.com/widgets/web/modelTable?spot_id=20123&units_wind=kts&units_temp=F&type=extended&width=618&height=300&color=ACACAC&name=CHYC&activity=Sail&app=sailflow">
@@ -367,19 +365,10 @@ body {
             value="https://widgets.sailflow.com/widgets/web/modelTable?spot_id=113540&units_wind=kts&units_temp=F&type=extended&width=618&height=300&color=ACACAC&name=Little Sarasota Bay&activity=Sail&app=sailflow">
             Little Sarasota Bay
           </option>
-          <!--             <option title="Thank you Sailflow!" value="https://widgets.sailflow.com/widgets/web/modelTable?spot_id=572317&units_wind=kts&units_temp=F&type=extended&width=618&height=300&color=ACACAC&name=CH Marker 2&activity=Sail&app=sailflow">
-              Charlotte Harbor Mrk 2
-            </option>
-            <option title="Thank you Sailflow!" value="https://widgets.sailflow.com/widgets/web/modelTable?spot_id=187112&units_wind=kts&units_temp=F&type=extended&width=618&height=300&color=ACACAC&name=CH Marker 4&activity=Sail&app=sailflow">
-              Charlotte Harbor Mrk 4
-            </option> -->
           <option title="Thank you Sailflow!"
             value="https://widgets.sailflow.com/widgets/web/modelTable?spot_id=20123&units_wind=kts&units_temp=F&type=extended&width=618&height=300&color=ACACAC&name=Charlotte Harbor CHYC&activity=Sail&app=sailflow">
             Charlotte Harbor CHYC
           </option>
-          <!--             <option title="Thank you Sailflow!" value="https://widgets.sailflow.com/widgets/web/modelTable?spot_id=168703&units_wind=kts&units_temp=F&type=extended&width=618&height=300&color=ACACAC&name=Useppa Island&activity=Sail&app=sailflow">
-              Useppa Island
-            </option> -->
           <option title="Thank you Sailflow!"
             value="https://widgets.sailflow.com/widgets/web/modelTable?spot_id=100873&units_wind=kts&units_temp=F&type=extended&width=618&height=300&color=ACACAC&name=Red Fish Pass&activity=Sail&app=sailflow">
             Red Fish Pass
@@ -424,7 +413,7 @@ body {
             value="https://www.windfinder.com/widget/forecast/lemon_bay?show_pressure=0&unit_temperature=f&show_day=1&show_rain=1&unit_rain=in&unit_wind=kts">
             Lemon Bay
           </option>
-           <option
+          <option
             value="https://www.windfinder.com/widget/forecast/don-pedro-island_englewood?show_pressure=0&unit_temperature=f&show_day=1&show_rain=1&unit_rain=in&unit_wind=kts">
             Don Pedro
           </option>
@@ -455,8 +444,27 @@ body {
           <option title="Wind"
             value="wind.htm">
             **Wind**
-          </option>        </select>
+          </option>
+        </select>
       </form>
+      <script>
+        (function () {
+          const select = document.getElementById('frame1-select');
+          const frame = document.getElementById('Frame1');
+          let lastIndex = select.selectedIndex;
+
+          select.addEventListener('change', function () {
+            const url = this.value;
+            if (url === 'wind.htm') {
+              window.open(url, '_blank', 'noopener,noreferrer');
+              this.selectedIndex = lastIndex;
+            } else {
+              frame.src = url;
+              lastIndex = this.selectedIndex;
+            }
+          });
+        })();
+      </script>
     </div>
     <div class='item4'>
       <!--        <iframe loading="lazy" sandbox="allow-scripts" height="320" id="Frame2" name="Frame2" src="https://widgets.windalert.com/widgets/web/currentConditions?spot_id=187112&units_wind=kts&units_temp=F&width=200&height=300&include_fx=false&color=ACACAC&name=CH Marker 4&activity=Sail&app=sailflow" title="Click below to show conditions" width="200" style="border:none;overflow:hidden;"></iframe> -->
