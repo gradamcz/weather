@@ -43,7 +43,7 @@ swapImageURLs.forEach(url => {
 
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker
-    .register("sw - ORIG.js")
+    .register("sw-ORIG.js")
     .then(() => console.log("Service worker registered"))
     .catch(err => console.log("Service worker not registered", err));
 }
