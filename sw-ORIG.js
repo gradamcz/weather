@@ -1,6 +1,6 @@
 const staticCacheName = 'weather-v24';
 const urls2ToCache = [
-'./',
+  './',
   './index.html',
   './manifestweather.json',
   './css/maincommon.min.css',
@@ -15,13 +15,30 @@ const urls2ToCache = [
   './images/Animated-rainT.gif',
   './images/Animated-Waves.gif',
   './Gratech-192.png'
-  ];
+];
 
 self.addEventListener('install', event => {
+  self.skipWaiting();
   event.waitUntil(
-    caches.open(staticCacheName).then(cache => {
-      return cache.addAll(urls2ToCache);
-    })
+    caches.open(staticCacheName).then(cache =>
+      Promise.all(
+        urls2ToCache.map(url =>
+          cache.add(url).catch(() => console.warn('Skipped missing cache file:', url))
+        )
+      )
+    )
+  );
+});
+
+self.addEventListener('activate', event => {
+  event.waitUntil(
+    caches.keys().then(keys =>
+      Promise.all(
+        keys
+          .filter(key => key !== staticCacheName)
+          .map(key => caches.delete(key))
+      )
+    ).then(() => self.clients.claim())
   );
 });
 
@@ -43,17 +60,5 @@ self.addEventListener('fetch', event => {
     caches.match(event.request).then(response => {
       return response || fetch(event.request);
     })
-  );
-});
-
-self.addEventListener('activate', event => {
-  event.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(
-        keys
-          .filter(key => key !== staticCacheName)
-          .map(key => caches.delete(key))
-      )
-    )
   );
 });
