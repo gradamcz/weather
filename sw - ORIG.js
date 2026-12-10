@@ -1,8 +1,8 @@
-const staticCacheName = 'weather-v2';
+const staticCacheName = 'weather-v23';
 const urls2ToCache = [
-  './weather.htm',
+  './index.html',
   './images/PGSC.png',
-  './weather/webcam.png',
+  './images/webcam.png',
   './images/Animated-lightningT.gif',
   './images/Animated-Waves.gif',
   './images/boat-48.png',
@@ -21,5 +21,17 @@ self.addEventListener('fetch', event => {
     caches.match(event.request).then(response => {
       return response || fetch(event.request);
     })
+  );
+});
+
+self.addEventListener('activate', event => {
+  event.waitUntil(
+    caches.keys().then(keys =>
+      Promise.all(
+        keys
+          .filter(key => key !== staticCacheName)
+          .map(key => caches.delete(key))
+      )
+    )
   );
 });
