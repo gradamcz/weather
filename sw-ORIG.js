@@ -1,13 +1,22 @@
-const staticCacheName = 'weather-v23';
+const staticCacheName = 'weather-v24';
 const urls2ToCache = [
-  './',
+'./',
   './index.html',
+  './manifestweather.json',
+  './css/maincommon.min.css',
+  './css/weather.css',
+  './js/weather.js',
   './images/PGSC.png',
   './images/webcam.png',
-  './images/Animated-lightningT.gif',
-  './images/Animated-Waves.gif',
+  './images/noaa_logo.png',
+  './images/small/Coast_Guard.png',
+  './images/bridge-48.png',
   './images/boat-48.png',
-];
+  './images/Animated-lightningT.gif',
+  './images/Animated-rainT.gif',
+  './images/Animated-Waves.gif',
+  './Gratech-192.png'
+  ];
 
 self.addEventListener('install', event => {
   event.waitUntil(
