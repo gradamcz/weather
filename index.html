@@ -437,35 +437,37 @@ body {
             value="https://www.windfinder.com/widget/forecast/northwest_florida_bay?show_pressure=0&unit_temperature=f&show_day=1&show_rain=1&unit_rain=in&unit_wind=kts">
             Northwest Florida Bay
           </option>
-          <option title="Windy Euro Area Wind Forecast"
+		  <option title="Windy Euro Area Wind Forecast"
+            data-newtab="true"
             value="https://embed.windy.com/embed2.html?lat=23.201&lon=-82.046&zoom=5&level=surface&overlay=wind&menu=&message=&marker=true&calendar=&pressure=&type=map&location=coordinates&detail=true&detailLat=26.785&detailLon=-82.046&metricWind=kt&metricTemp=%C2%B0F">
             **Windy**
           </option>
           <option title="Wind"
+            data-newtab="true"
             value="wind.htm">
             **Wind**
-          </option>
-        </select>
+          </option>        </select>
       </form>
-      <script>
+<script>
         (function () {
           const select = document.getElementById('frame1-select');
           const frame = document.getElementById('Frame1');
           let lastIndex = select.selectedIndex;
 
           select.addEventListener('change', function () {
-            const url = this.value;
-            if (url === 'wind.htm') {
-              window.open(url, '_blank', 'noopener,noreferrer');
+            const selectedOption = this.options[this.selectedIndex];
+
+            if (selectedOption.dataset.newtab === 'true') {
+              window.open(selectedOption.value, '_blank', 'noopener,noreferrer');
               this.selectedIndex = lastIndex;
             } else {
-              frame.src = url;
+              frame.src = selectedOption.value;
               lastIndex = this.selectedIndex;
             }
           });
         })();
       </script>
-    </div>
+ 	  </div>
     <div class='item4'>
       <!--        <iframe loading="lazy" sandbox="allow-scripts" height="320" id="Frame2" name="Frame2" src="https://widgets.windalert.com/widgets/web/currentConditions?spot_id=187112&units_wind=kts&units_temp=F&width=200&height=300&include_fx=false&color=ACACAC&name=CH Marker 4&activity=Sail&app=sailflow" title="Click below to show conditions" width="200" style="border:none;overflow:hidden;"></iframe> -->
       <iframe loading="lazy" sandbox="allow-scripts" height="320" id="Frame2" name="Frame2"
