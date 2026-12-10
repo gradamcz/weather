@@ -1,9 +1,8 @@
-const staticCacheName = 'weather-v24';
+const staticCacheName = 'weather-v25';
 const urls2ToCache = [
   './',
   './index.html',
   './manifestweather.json',
-  './css/maincommon.min.css',
   './css/weather.css',
   './js/weather.js',
   './images/webcam.png',
