@@ -47,7 +47,7 @@
 <body>
 <div class="title">
   <span class="title-text">
-    Boating Weather <span class="version"></span>
+    Boating Weather <span class="version">v25</span>
   </span>
   <button id="refresh-button" class="refresh-button">Refresh</button>
 </div>
@@ -82,26 +82,37 @@
 		<span id="sun-times" style="font-size:16px;color:white;font-weight: bold"></span>
 		<script src="https://unpkg.com/suncalc@1.9.0/suncalc.js"></script>
 
-        <script>
-          const latitude  = 27.0442;
-          const longitude = -82.2359;
-        
-          const times = SunCalc.getTimes(new Date(), latitude, longitude);
-          const tz = 'America/New_York';
-        
-          function formatTime(date) {
-            return new Intl.DateTimeFormat('en-US', {
-              hour: 'numeric',
-              minute: '2-digit',
-              hour12: true,
-              timeZone: tz
-            }).format(date);
-          }
-          const sunrise = formatTime(times.sunrise);
-          const sunset  = formatTime(times.sunset);
-          document.getElementById('sun-times').textContent =
-            `Sunrise: ${sunrise}   Sunset: ${sunset}`;
-        </script>
+<span id="sun-times" style="font-size:16px;color:white;font-weight:bold;display:inline-block;line-height:1.4;"></span>
+<script src="https://unpkg.com/suncalc@1.9.0/suncalc.js"></script>
+
+<span id="sun-times" style="font-size:16px;color:white;font-weight:bold;display:inline-block;line-height:1.4;"></span>
+<script src="https://unpkg.com/suncalc@1.9.0/suncalc.js"></script>
+
+<script>
+  const latitude  = 26.9342;
+  const longitude = -82.0890;
+
+  const times = SunCalc.getTimes(new Date(), latitude, longitude);
+  const tz = 'America/New_York';
+
+  function formatTime(date) {
+    return new Intl.DateTimeFormat('en-US', {
+      hour: 'numeric',
+      minute: '2-digit',
+      hour12: true,
+      timeZone: tz
+    }).format(date);
+  }
+
+  const sunrise      = formatTime(times.sunrise);
+  const sunset       = formatTime(times.sunset);
+  const civilSunrise = formatTime(times.dawn);
+  const civilSunset  = formatTime(times.dusk);
+
+  document.getElementById('sun-times').innerHTML =
+    `Sunrise: ${sunrise} &nbsp;&nbsp; Sunset: ${sunset}<br>` +
+    `Civil Sunrise: ${civilSunrise} &nbsp;&nbsp; Civil Sunset: ${civilSunset}`;
+</script>
     </div>
     <div class='item2'>
       <div title="Links below in this box open a new tab or window">
