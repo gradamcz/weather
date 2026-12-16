@@ -44,7 +44,7 @@
 <body>
 <div class="title">
   <span class="title-text">
-    Boating Weather <span class="version">v25</span>
+    Boating Weather <span class="version">v26</span>
   </span>
   <button id="refresh-button" class="refresh-button">Refresh</button>
 </div>
@@ -59,7 +59,7 @@
 
 
     <div class='item1'>
-      <b>Today is:
+<!--       <b>Today is:
         <script>
           const weekday = ["Sunday ", "Monday ", "Tuesday ", "Wednesday ", "Thursday ", "Friday ", "Saturday "];
           const d = new Date();
@@ -68,8 +68,7 @@
           date = new Date().toLocaleDateString();
           document.write(date);
         </script>
-      </b>
-
+      </b> -->
       <iframe loading="lazy" style="display: block;border:none;overflow:hidden;" sandbox="allow-scripts" height="228"
         src="https://cdnres.willyweather.com/widget/loadView.html?id=121564" width="370"></iframe><a
         href="https://www.willyweather.com/fl/charlotte-county/charlotte-harbor--gilchrist-bridge.html" rel="nofollow"
@@ -109,6 +108,104 @@
   document.getElementById('sun-times').innerHTML =
     `Sunrise: ${sunrise} &nbsp;&nbsp; Sunset: ${sunset}<br>` +
     `Civil Sunrise: ${civilSunrise} &nbsp;&nbsp; Civil Sunset: ${civilSunset}`;
+</script>
+<div id="marine-forecast">Loading Charlotte Harbor & Pine Island Sound forecast...</div>
+<script>
+async function loadMarineForecast() {
+  const forecastUrl = "https://api.weather.gov/zones/forecast/GMZ836/forecast";
+  const alertsUrl = "https://api.weather.gov/alerts/active/zone/GMZ836";
+  const container = document.getElementById("marine-forecast");
+
+  const headers = {
+    "User-Agent": "MarineForecastApp (contact@example.com)",
+    "Accept": "application/geo+json"
+  };
+
+  try {
+    const [forecastRes, alertsRes] = await Promise.all([
+      fetch(forecastUrl, { headers }),
+      fetch(alertsUrl, { headers })
+    ]);
+
+    if (!forecastRes.ok) throw new Error(`Forecast HTTP ${forecastRes.status}`);
+    if (!alertsRes.ok) throw new Error(`Alerts HTTP ${alertsRes.status}`);
+
+    const [forecastData, alertsData] = await Promise.all([
+      forecastRes.json(),
+      alertsRes.json()
+    ]);
+
+    const props = forecastData.properties;
+    const zoneId = props.zone?.split("/").pop() || "GMZ836";
+    const updatedDate = new Date(props.updated).toLocaleString("en-US", {
+      timeZone: "America/New_York",
+      dateStyle: "medium",
+      timeStyle: "short"
+    });
+
+    // Extract active alerts as plain inline blocks (no highlighted box)
+    const activeAlerts = (alertsData.features || []).map(feature => ({
+      headline: feature.properties.headline || feature.properties.event
+    }));
+
+    const [today, tonight] = props.periods.slice(0, 2);
+
+    const alertsHtml = activeAlerts.length > 0
+      ? activeAlerts.map(alert => `
+          <p style="margin: 2px 0 0; font-size: 14px; font-weight: 700; color: #b45309;">
+            ${alert.headline}
+          </p>
+        `).join("")
+      : "";
+
+    container.innerHTML = `
+      <section style="
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 360px;
+        padding: 1px 1px;
+        font-family: system-ui, -apple-system, sans-serif;
+        font-size: 14px;
+        line-height: 1.0;
+        word-wrap: break-word;
+      ">
+        <header style="border-bottom: 1px solid #e5e7eb; padding-bottom: 2px;">
+          <h2 style="margin: 0; font-size: 15px; font-weight: 700; line-height: 1.1;">
+            ${zoneId} — Charlotte Harbor and Pine Island Sound
+          </h2>
+          <div style="margin-top: 2px; font-size: 12px; color: #6b7280;">
+            Updated: ${updatedDate} EST
+          </div>
+        </header>
+
+        ${alertsHtml}
+
+        ${today ? `
+          <div style="margin-top: 3px; font-size: 14px;">
+            <strong>${today.name.toUpperCase()}:</strong>
+            <span>${today.detailedForecast}</span>
+          </div>
+        ` : ""}
+
+        ${tonight ? `
+          <div style="margin-top: 3px; font-size: 14px;">
+            <strong>${tonight.name.toUpperCase()}:</strong>
+            <span>${tonight.detailedForecast}</span>
+          </div>
+        ` : ""}
+      </section>
+    `;
+  } catch (error) {
+    console.error("Error loading NWS marine forecast:", error);
+    container.innerHTML = `
+      <p style="font-size: 14px; max-width: 360px; color: #b91c1c;">
+        Unable to load marine forecast at this time.
+      </p>
+    `;
+  }
+}
+
+loadMarineForecast();
 </script>
     </div>
     <div class='item2'>
