@@ -309,11 +309,14 @@ loadMarineForecast();
   </div>
   <div class="flex-container">
 <div class='item3'>
-      <iframe loading="lazy" sandbox="allow-scripts allow-same-origin allow-popups" height="320" id="Frame1"
-        name="Frame1"
-        src="https://widgets.sailflow.com/widgets/web/modelTable?spot_id=20123&units_wind=kts&units_temp=F&type=extended&width=618&height=300&color=ACACAC&name=CHYC&activity=Sail&app=sailflow"
-        width="618" style="border:none;"></iframe>
-      <form id="change2" name="change2">
+<div class='item3'>
+  <div class="iframe-scroll-wrap">
+    <iframe loading="lazy" sandbox="allow-scripts allow-same-origin allow-popups" height="320" id="Frame1"
+      name="Frame1"
+      src="https://widgets.sailflow.com/widgets/web/modelTable?spot_id=20123&units_wind=kts&units_temp=F&type=extended&width=618&height=300&color=ACACAC&name=CHYC&activity=Sail&app=sailflow"
+      width="618" style="border:none;"></iframe>
+  </div>
+        <form id="change2" name="change2">
         <select id="frame1-select" class="soflow" name="options"
           title="Click for location dropdown menu">
           <option title="Thank you Sailflow! "
