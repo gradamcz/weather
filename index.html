@@ -156,7 +156,7 @@ async function loadMarineForecast() {
       : "";
 
     container.innerHTML = `
-      <section style="
+<section style="
         box-sizing: border-box;
         width: 100%;
         max-width: 360px;
@@ -166,15 +166,11 @@ async function loadMarineForecast() {
         line-height: 1.0;
         word-wrap: break-word;
       ">
-        <header style="border-bottom: 1px solid #e5e7eb; padding-bottom: 2px;">
-          <h2 style="margin: 0; font-size: 15px; font-weight: 700; line-height: 1.1;">
+        <header style="border-top: 1px solid #e5e7eb; padding-top: 4px; margin-top: 4px;">
+          <h2 style="margin: 0; font-size: 14px; font-weight: 700; line-height: 1.1;">
             ${zoneId} — Charlotte Harbor and Pine Island Sound
           </h2>
-          <div style="margin-top: 2px; font-size: 12px; color: #6b7280;">
-            Updated: ${updatedDate} EST
-          </div>
         </header>
-
         ${alertsHtml}
 
         ${today ? `
@@ -190,6 +186,9 @@ async function loadMarineForecast() {
             <span>${tonight.detailedForecast}</span>
           </div>
         ` : ""}
+		<div style="margin-top: 4px; font-size: 12px; color: #6b7280;">
+          Updated: ${updatedDate} EST
+        </div>
       </section>
     `;
   } catch (error) {
