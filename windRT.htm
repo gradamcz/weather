@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Real-Time Marine Wind Stations</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      background-color: #233d4f;
+      color: #ffffff;
+    }
+    .controls {
+      margin-bottom: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    #station-select {
+      padding: 0.5rem 0.75rem;
+      font-size: 1rem;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      background-color: #fff;
+      cursor: pointer;
+    }
+    .footer {
+      margin-top: 2rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="controls">
+    <label for="station-select"><strong>Select Station:</strong></label>
+    <select id="station-select">
+	  <option value="MADIS_42013">Venice Buoy</option>
+      <option value="MADIS_F8511"> Sanibel</option>
+      <option value="MADIS_VENF1">Venice Pier (MADIS_VENF1)</option>
+    </select>
+  </div>
+
+  <!-- Container where the meteostation widget renders -->
+  <div id="meteostation-container"></div>
+
+  <div class="footer">
+    <div id="copyright"></div>
+    <script>
+      document.getElementById('copyright').innerHTML = `
+        <p>Copyright &copy; ${new Date().getFullYear()} - Gratech Co<br></p>`;
+    </script>
+  </div>
+
+  <!-- Load Windy Meteostation v2 library ONCE -->
+  <script type="text/javascript" src="https://windy.app/widgets-code/meteostation-widget-v2/dist/widget.min.js"></script>
+  <script>
+    const stationSelect = document.getElementById('station-select');
+    const container = document.getElementById('meteostation-container');
+
+    function loadMeteostation(stationId) {
+      // Force wind speed to knots ('3') and temperature to Fahrenheit ('1')
+      localStorage.setItem('windywidget_hidden_rows', '3');
+
+      // Clear previous station DOM and create a matching target div
+      container.innerHTML = '';
+      const widgetDiv = document.createElement('div');
+      widgetDiv.id = `meteostation-widget-${stationId}`;
+      container.appendChild(widgetDiv);
+
+      // Initialize the widget for the selected station
+      MeteostationWidget.init(`#meteostation-widget-${stationId}`, stationId, {
+        locale: 'en-US',
+        showForecast: true,
+        windSpeed: 'knots'
+      });
+    }
+
+    // Load the default selected station on page load
+    loadMeteostation(stationSelect.value);
+
+    // Re-initialize whenever the user picks a different station
+    stationSelect.addEventListener('change', (event) => {
+      loadMeteostation(event.target.value);
+    });
+  </script>
+
+</body>
+</html>
