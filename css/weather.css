@@ -205,21 +205,20 @@ a.button:hover {
 }
 
 .item1 {
-  flex: 1 1 340px;
+  flex: 0 1 auto;
   overflow-x: auto;
 }
 
 .item2,
 .item5 {
-  flex: 1 1 auto;
-  max-width: min(550px, calc(100% - 10px));
+  flex: 0 1 auto;
+  max-width: 550px;
 }
 
 .item3 {
-  flex: 1 1 auto;
-  width: 100%;
-  max-width: min(640px, calc(100% - 10px));
-  overflow-x: auto;
+  flex: 0 1 auto;
+  max-width: 640px;
+  overflow: auto;
 }
 
 .iframe-scroll-wrap {
@@ -235,13 +234,16 @@ a.button:hover {
 }
 
 .item4 {
-  flex: 1 1 auto;
-  max-width: min(275px, calc(100% - 10px));
+  flex: 0 1 auto;
+  max-width: 275px;
+  overflow: auto;
 }
 
 .item6 {
-  flex: 1 1 auto;
-  max-width: min(700px, calc(100% - 10px));
+  flex: 0 1 auto;
+  width: 700px;
+  max-width: calc(100% - 10px);
+  overflow: auto;
 }
 
 .item6 .button {
