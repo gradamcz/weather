@@ -5,7 +5,7 @@
   --butn-bkgrd: rgb(198, 208, 222);
   --menu-ftr-bkgrd-colr: 9, 6, 37;
   --main-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-   font-size: 16px;
+  font-size: 16px;
 }
 
 html {
@@ -14,6 +14,12 @@ html {
 
 *, *::before, *::after {
   box-sizing: inherit;
+}
+
+html, body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
 }
 
 body {
@@ -44,8 +50,8 @@ img {
   align-items: center;
   justify-content: center;
   margin: 0;
-  padding: 10px 20px;
-  font-size: 30px;
+  padding: 10px 12px;
+  font-size: clamp(18px, 5vw, 30px);
   text-transform: uppercase;
   color: white;
   background-color: #2d3748;
@@ -194,36 +200,48 @@ a.button:hover {
   font-size: 15px;
   text-align: center;
   border-radius: 10px;
+  min-width: 0;
+  max-width: calc(100% - 10px);
 }
 
 .item1 {
-  flex-basis: auto;
-  min-width: 370px;
+  flex: 1 1 340px;
+  overflow-x: auto;
 }
 
 .item2,
 .item5 {
-  flex-basis: auto;
-  max-width: 550px;
-}
-
-.item3,
-.item4,
-.item6 {
   flex: 1 1 auto;
-  overflow: auto;
+  max-width: min(550px, calc(100% - 10px));
 }
 
 .item3 {
-  max-width: 640px;
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: min(640px, calc(100% - 10px));
+  overflow-x: auto;
+}
+
+.iframe-scroll-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.iframe-scroll-wrap iframe {
+  display: block;
+  width: 618px;
+  max-width: none;
 }
 
 .item4 {
-  max-width: 275px;
+  flex: 1 1 auto;
+  max-width: min(275px, calc(100% - 10px));
 }
 
 .item6 {
-  max-width: 700px;
+  flex: 1 1 auto;
+  max-width: min(700px, calc(100% - 10px));
 }
 
 .item6 .button {

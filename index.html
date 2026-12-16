@@ -32,7 +32,7 @@
   <meta name="dcterms.created" content="2025-12-07">
   <meta content="GRATech North Port, FL" name="designer">
   <!--     <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">	 -->
-  <link href="css/weather.css?v=26" rel="stylesheet">
+  <link href="css/weather.css?v=27" rel="stylesheet">
   <!-- Cache control for CSS/JS -->
   <meta http-equiv="Cache-Control" content="max-age=600, public">
   <!--
@@ -44,7 +44,7 @@
 <body>
 <div class="title">
   <span class="title-text">
-    Boating Weather <span class="version">v26</span>
+    Boating Weather <span class="version">v27</span>
   </span>
   <button id="refresh-button" class="refresh-button">Refresh</button>
 </div>
@@ -309,14 +309,13 @@ loadMarineForecast();
   </div>
   <div class="flex-container">
 <div class='item3'>
-<div class='item3'>
   <div class="iframe-scroll-wrap">
     <iframe loading="lazy" sandbox="allow-scripts allow-same-origin allow-popups" height="320" id="Frame1"
       name="Frame1"
       src="https://widgets.sailflow.com/widgets/web/modelTable?spot_id=20123&units_wind=kts&units_temp=F&type=extended&width=618&height=300&color=ACACAC&name=CHYC&activity=Sail&app=sailflow"
       width="618" style="border:none;"></iframe>
   </div>
-        <form id="change2" name="change2">
+          <form id="change2" name="change2">
         <select id="frame1-select" class="soflow" name="options"
           title="Click for location dropdown menu">
           <option title="Thank you Sailflow! "
