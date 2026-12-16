@@ -1,4 +1,4 @@
-const staticCacheName = 'weather-v25';
+const staticCacheName = 'weather-v26';
 const urls2ToCache = [
   './',
   './index.html',
@@ -42,7 +42,15 @@ self.addEventListener('activate', event => {
 });
 
 self.addEventListener('fetch', event => {
-  if (event.request.mode === 'navigate' || event.request.url.endsWith('index.html')) {
+  const url = new URL(event.request.url);
+  const isAppShell =
+    event.request.mode === 'navigate' ||
+    url.pathname.endsWith('index.html') ||
+    url.pathname.endsWith('.js') ||
+    url.pathname.endsWith('.css');
+
+  // Network-First for HTML, JS, and CSS (falls back to cache when offline)
+  if (isAppShell && url.origin === self.location.origin) {
     event.respondWith(
       fetch(event.request)
         .then(response => {
@@ -50,11 +58,14 @@ self.addEventListener('fetch', event => {
           caches.open(staticCacheName).then(cache => cache.put(event.request, copy));
           return response;
         })
-        .catch(() => caches.match(event.request).then(res => res || caches.match('./index.html')))
+        .catch(() =>
+          caches.match(event.request).then(res => res || caches.match('./index.html'))
+        )
     );
     return;
   }
 
+  // Cache-First for static icons and GIFs
   event.respondWith(
     caches.match(event.request).then(response => {
       return response || fetch(event.request);

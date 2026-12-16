@@ -81,9 +81,6 @@
 <span id="sun-times" style="font-size:16px;color:white;font-weight:bold;display:inline-block;line-height:1.4;"></span>
 <script src="https://unpkg.com/suncalc@1.9.0/suncalc.js"></script>
 
-<span id="sun-times" style="font-size:16px;color:white;font-weight:bold;display:inline-block;line-height:1.4;"></span>
-<script src="https://unpkg.com/suncalc@1.9.0/suncalc.js"></script>
-
 <script>
   const latitude  = 26.9342;
   const longitude = -82.0890;
@@ -701,11 +698,11 @@ loadMarineForecast();
 
   <!-- Place JS at end of body for best performance -->
   <script src="js/weather.js"></script>
-    <script>
-    document.getElementById('refresh-button').addEventListener('click', function () {
-      window.location.reload(true);
-    });
-  </script>
+<script>
+  document.getElementById('refresh-button').addEventListener('click', function () {
+    window.location.reload();
+  });
+</script>
 </body>
 
 </html>

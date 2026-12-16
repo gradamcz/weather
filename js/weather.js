@@ -1,5 +1,5 @@
 // External JavaScript for weather site
-// George A updated 2025
+// George A updated 2026
 
 /* -------------------------------------------------------
    IMAGE SWAP + PRELOAD
