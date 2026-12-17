@@ -1,4 +1,4 @@
-const staticCacheName = 'weather-v26';
+const staticCacheName = 'weather-v29';
 const urls2ToCache = [
   './',
   './index.html',
