@@ -209,7 +209,13 @@ a.button:hover {
   overflow-x: auto;
 }
 
-.item2,
+.item2 {
+    flex: 0 1 525px;
+    width: 100%;
+    max-width: 525px;
+    min-width: 0;
+}
+
 .item5 {
   flex: 0 1 auto;
   max-width: 550px;
